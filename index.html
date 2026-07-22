@@ -1,1 +1,2002 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <title>LUMÉA Beauty Lounge | Երևան</title>
+
+  <meta
+    name="description"
+    content="LUMÉA Beauty Lounge — գեղեցկության ժամանակակից և անհատականացված ծառայություններ Երևանում։"
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Armenian:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --black: #15130f;
+      --gold: #b99552;
+      --light-gold: #d9bd80;
+      --cream: #f7f4ee;
+      --line: #ded7ca;
+      --white: #ffffff;
+      --serif: "Noto Serif Armenian", Georgia, serif;
+      --sans: "Montserrat", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--black);
+      background: var(--white);
+      font-family: var(--sans);
+      font-weight: 300;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    section {
+      scroll-margin-top: 85px;
+    }
+
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      background: var(--black);
+      animation: hideLoader 0.7s 1.2s forwards;
+    }
+
+    .loader span {
+      color: var(--light-gold);
+      font: italic 100px Georgia, serif;
+      animation: loaderPulse 1s infinite alternate;
+    }
+
+    @keyframes loaderPulse {
+      to {
+        opacity: 0.45;
+        transform: scale(0.94);
+      }
+    }
+
+    @keyframes hideLoader {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    .header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      width: 100%;
+      height: 90px;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--white);
+      border-bottom: 1px solid rgba(255,255,255,0.22);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-mark {
+      color: var(--light-gold);
+      font: italic 44px Georgia, serif;
+    }
+
+    .logo-text {
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: 0.27em;
+    }
+
+    .logo-text small {
+      display: block;
+      margin-top: 4px;
+      font-size: 7px;
+      letter-spacing: 0.38em;
+    }
+
+    .navigation {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .navigation a {
+      position: relative;
+      padding: 34px 0;
+      font-size: 11px;
+      font-weight: 400;
+    }
+
+    .navigation a::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 24px;
+      left: 0;
+      height: 1px;
+      background: var(--light-gold);
+      transform: scaleX(0);
+      transition: 0.3s;
+    }
+
+    .navigation a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .header-book {
+      padding: 13px 19px;
+      border: 1px solid var(--light-gold);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      transition: 0.3s;
+    }
+
+    .header-book:hover {
+      color: var(--black);
+      background: var(--light-gold);
+    }
+
+    .menu-button {
+      display: none;
+      width: 38px;
+      padding: 7px 0;
+      border: 0;
+      background: none;
+    }
+
+    .menu-button span {
+      display: block;
+      height: 1px;
+      margin: 7px 0;
+      background: var(--white);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 720px;
+      height: 100vh;
+      overflow: hidden;
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(15,13,10,0.92), rgba(15,13,10,0.48), rgba(15,13,10,0.1)),
+        url("https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=2000&q=88")
+        center/cover;
+    }
+
+    .hero-content {
+      position: absolute;
+      top: 50%;
+      left: 9%;
+      max-width: 780px;
+      transform: translateY(-43%);
+    }
+
+    .eyebrow,
+    .section-label {
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+    }
+
+    .hero h1 {
+      margin: 24px 0;
+      font: 500 clamp(44px, 5.3vw, 80px)/1.16 var(--serif);
+    }
+
+    .hero h1 em,
+    h2 em {
+      color: var(--light-gold);
+      font-weight: 400;
+    }
+
+    .hero-description {
+      max-width: 610px;
+      color: #eeeae4;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-top: 36px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 17px 27px;
+      border: 0;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      background: #9f7c3e;
+      transform: translateY(-2px);
+    }
+
+    .text-link {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+    }
+
+    .text-link span {
+      margin-left: 8px;
+      color: var(--light-gold);
+    }
+
+    .scroll {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 8px;
+      letter-spacing: 0.25em;
+    }
+
+    .scroll::after {
+      content: "";
+      width: 1px;
+      height: 35px;
+      background: var(--light-gold);
+    }
+
+    .section {
+      padding: 115px 8%;
+    }
+
+    .section h2 {
+      margin: 14px 0 30px;
+      font: 500 clamp(40px, 4.4vw, 68px)/1.2 var(--serif);
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 9%;
+      background: var(--cream);
+    }
+
+    .about-images {
+      position: relative;
+      min-height: 620px;
+    }
+
+    .about-main-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 80%;
+      height: 85%;
+      background:
+        url("https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1000&q=86")
+        center/cover;
+    }
+
+    .about-small-image {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 44%;
+      height: 43%;
+      border: 9px solid var(--cream);
+      background:
+        url("https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=700&q=86")
+        center/cover;
+    }
+
+    .about-year {
+      position: absolute;
+      bottom: 7%;
+      left: -35px;
+      width: 120px;
+      height: 120px;
+      display: grid;
+      place-content: center;
+      border-radius: 50%;
+      background: var(--white);
+      text-align: center;
+      font-size: 8px;
+      letter-spacing: 0.2em;
+    }
+
+    .about-year strong {
+      display: block;
+      margin-top: 5px;
+      color: var(--gold);
+      font: italic 28px Georgia, serif;
+    }
+
+    .about-lead {
+      font: 400 17px/1.9 var(--serif);
+    }
+
+    .about-text {
+      color: #635c52;
+      font-size: 13px;
+      line-height: 1.95;
+    }
+
+    .values {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 36px;
+      padding-top: 25px;
+      border-top: 1px solid var(--line);
+    }
+
+    .value {
+      display: flex;
+      gap: 10px;
+    }
+
+    .value strong {
+      color: var(--gold);
+      font: italic 22px Georgia, serif;
+    }
+
+    .value span {
+      font-size: 9px;
+      line-height: 1.6;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 0;
+    }
+
+    .section-heading > p {
+      max-width: 430px;
+      color: #6e675e;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .service-filters,
+    .team-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 34px;
+    }
+
+    .service-filters button,
+    .team-tabs button {
+      padding: 12px 17px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--black);
+      font-size: 10px;
+    }
+
+    .service-filters button.active,
+    .team-tabs button.active {
+      border-color: var(--black);
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .service-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: 1fr 160px 160px;
+      align-items: center;
+      gap: 20px;
+      padding: 21px 8px;
+      border-bottom: 1px solid var(--line);
+      transition: 0.25s;
+    }
+
+    .service-row:hover {
+      padding-left: 18px;
+      background: var(--cream);
+    }
+
+    .service-row h3 {
+      margin: 0;
+      font: 400 15px var(--serif);
+    }
+
+    .service-row span {
+      color: #756d62;
+      font-size: 10px;
+    }
+
+    .service-duration::before {
+      content: "◷";
+      margin-right: 8px;
+      color: var(--gold);
+    }
+
+    .service-price {
+      color: var(--gold) !important;
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .signature {
+      min-height: 610px;
+      padding: 100px 9%;
+      display: flex;
+      align-items: center;
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(15,13,10,0.9), rgba(15,13,10,0.2)),
+        url("https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=2000&q=88")
+        center/cover fixed;
+    }
+
+    .signature-content {
+      max-width: 620px;
+    }
+
+    .signature h2 {
+      margin: 20px 0;
+      font: 500 clamp(46px, 5vw, 74px)/1.2 var(--serif);
+    }
+
+    .signature p:not(.section-label) {
+      max-width: 520px;
+      margin-bottom: 34px;
+      color: #e3ded6;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .outline-button {
+      border: 1px solid rgba(255,255,255,0.6);
+      background: transparent;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .team-card {
+      position: relative;
+      min-height: 420px;
+      overflow: hidden;
+      background: #ece7df;
+    }
+
+    .team-photo {
+      position: absolute;
+      inset: 0;
+      background-position: center;
+      background-size: cover;
+      filter: saturate(0.75);
+      transition: 0.6s;
+    }
+
+    .team-card:hover .team-photo {
+      transform: scale(1.05);
+      filter: saturate(1);
+    }
+
+    .team-info {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 50px 20px 20px;
+      color: var(--white);
+      background: linear-gradient(transparent, rgba(10,9,7,0.9));
+    }
+
+    .team-info h3 {
+      margin: 0 0 6px;
+      font: 500 22px var(--serif);
+    }
+
+    .team-info p {
+      margin: 0;
+      color: var(--light-gold);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+    }
+
+    .team-info a {
+      position: absolute;
+      right: 17px;
+      bottom: 20px;
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,0.55);
+      border-radius: 50%;
+    }
+
+    .booking {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      align-items: center;
+      gap: 9%;
+      color: var(--white);
+      background: #181510;
+    }
+
+    .booking-description {
+      color: #beb7ad;
+      font-size: 13px;
+      line-height: 1.95;
+    }
+
+    .booking-phone {
+      margin-top: 42px;
+      padding-left: 18px;
+      border-left: 1px solid var(--gold);
+    }
+
+    .booking-phone span {
+      display: block;
+      margin-bottom: 6px;
+      color: #aaa298;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+    }
+
+    .booking-phone a {
+      font: 22px Georgia, serif;
+    }
+
+    .booking-form {
+      padding: 42px;
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .progress {
+      display: flex;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .progress span {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      font-size: 9px;
+    }
+
+    .progress span:first-child {
+      border-color: var(--gold);
+      background: var(--gold);
+      color: var(--white);
+    }
+
+    .progress i {
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .booking-form label {
+      display: block;
+      margin-bottom: 18px;
+      font-size: 9px;
+      letter-spacing: 0.06em;
+    }
+
+    .booking-form input,
+    .booking-form select {
+      width: 100%;
+      padding: 12px 2px;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      outline: none;
+      background: var(--white);
+      color: #332e27;
+      font-size: 12px;
+    }
+
+    .booking-form input:focus,
+    .booking-form select:focus {
+      border-color: var(--gold);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .full-button {
+      width: 100%;
+      margin-top: 7px;
+    }
+
+    .form-note {
+      color: #8d857a;
+      font-size: 8px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9%;
+    }
+
+    .contact-description {
+      color: #6d665d;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .contact-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-top: 38px;
+    }
+
+    .contact-item {
+      font: 400 13px var(--serif);
+    }
+
+    .contact-item span {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--gold);
+      font: 500 8px var(--sans);
+      letter-spacing: 0.18em;
+    }
+
+    .contact-image {
+      min-height: 530px;
+      display: flex;
+      align-items: end;
+      justify-content: end;
+      background:
+        url("https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=1000&q=88")
+        center/cover;
+    }
+
+    .contact-card {
+      width: 270px;
+      margin: 25px;
+      padding: 30px;
+      background: var(--white);
+    }
+
+    .contact-card strong {
+      color: var(--gold);
+      font: italic 48px Georgia, serif;
+    }
+
+    .contact-card p {
+      font: 400 14px/1.7 var(--serif);
+    }
+
+    .contact-card a {
+      color: var(--gold);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+    }
+
+    footer {
+      padding: 35px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      color: var(--white);
+      background: #0f0e0b;
+    }
+
+    .footer-logo {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+    }
+
+    .footer-logo small {
+      display: block;
+      margin-top: 5px;
+      color: var(--light-gold);
+      font-size: 7px;
+      letter-spacing: 0.36em;
+    }
+
+    footer p,
+    .footer-links {
+      color: #827c73;
+      font-size: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .chat-button {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 300;
+      width: 60px;
+      height: 60px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--white);
+      box-shadow: 0 10px 35px rgba(93,68,25,0.35);
+      font-size: 23px;
+    }
+
+    .chat-button::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      right: 3px;
+      width: 9px;
+      height: 9px;
+      border: 2px solid var(--white);
+      border-radius: 50%;
+      background: #69a675;
+    }
+
+    .chat-box {
+      position: fixed;
+      right: 24px;
+      bottom: 96px;
+      z-index: 301;
+      width: 360px;
+      height: 500px;
+      display: flex;
+      flex-direction: column;
+      background: var(--white);
+      box-shadow: 0 20px 70px rgba(0,0,0,0.25);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(15px);
+      transition: 0.3s;
+    }
+
+    .chat-box.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .chat-header {
+      padding: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .chat-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chat-brand > span {
+      color: var(--light-gold);
+      font: italic 32px Georgia, serif;
+    }
+
+    .chat-brand p {
+      margin: 0;
+    }
+
+    .chat-brand strong {
+      display: block;
+      font-size: 11px;
+    }
+
+    .chat-brand small {
+      display: block;
+      margin-top: 4px;
+      color: #aaa;
+      font-size: 8px;
+    }
+
+    .chat-close {
+      border: 0;
+      background: transparent;
+      color: var(--white);
+      font-size: 23px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 18px;
+      overflow-y: auto;
+      background: var(--cream);
+    }
+
+    .bot-message,
+    .user-message {
+      max-width: 85%;
+      margin-bottom: 10px;
+      padding: 12px 14px;
+      font-size: 10px;
+      line-height: 1.65;
+    }
+
+    .bot-message {
+      background: var(--white);
+    }
+
+    .user-message {
+      margin-left: auto;
+      background: var(--gold);
+      color: var(--white);
+    }
+
+    .quick-replies {
+      padding: 8px 12px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+
+    .quick-replies button {
+      padding: 7px 9px;
+      white-space: nowrap;
+      border: 1px solid var(--gold);
+      background: var(--white);
+      color: #88672f;
+      font-size: 8px;
+    }
+
+    .chat-form {
+      display: flex;
+      border-top: 1px solid var(--line);
+    }
+
+    .chat-form input {
+      flex: 1;
+      min-width: 0;
+      padding: 15px;
+      border: 0;
+      outline: none;
+      font-size: 10px;
+    }
+
+    .chat-form button {
+      width: 55px;
+      border: 0;
+      background: var(--white);
+      color: var(--gold);
+      font-size: 20px;
+    }
+
+    .notification {
+      position: fixed;
+      bottom: 35px;
+      left: 50%;
+      z-index: 400;
+      min-width: 320px;
+      padding: 18px 25px;
+      border-left: 3px solid var(--gold);
+      background: var(--white);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, 25px);
+      transition: 0.3s;
+    }
+
+    .notification.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
+    .notification strong,
+    .notification span {
+      display: block;
+    }
+
+    .notification strong {
+      font: 400 14px var(--serif);
+    }
+
+    .notification span {
+      margin-top: 5px;
+      color: #71695f;
+      font-size: 9px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: 0.8s;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1050px) {
+      .navigation,
+      .header-book {
+        display: none;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .navigation.mobile-open {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: -1;
+        padding: 130px 8% 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        background: rgba(21,19,15,0.98);
+      }
+
+      .navigation.mobile-open a {
+        padding: 12px 0;
+        font: 400 24px var(--serif);
+      }
+
+      .about,
+      .booking,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .about {
+        gap: 60px;
+      }
+
+      .about-images {
+        min-height: 530px;
+      }
+
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .service-row {
+        grid-template-columns: 1fr 120px 120px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .header {
+        height: 75px;
+      }
+
+      .logo-text {
+        font-size: 14px;
+      }
+
+      .hero {
+        min-height: 700px;
+      }
+
+      .hero-content {
+        right: 7%;
+        left: 7%;
+      }
+
+      .hero h1 {
+        font-size: 43px;
+      }
+
+      .hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .section {
+        padding: 76px 5%;
+      }
+
+      .about-images {
+        min-height: 420px;
+      }
+
+      .about-year {
+        left: -5px;
+      }
+
+      .values {
+        gap: 8px;
+      }
+
+      .value {
+        display: block;
+      }
+
+      .value span {
+        display: block;
+        margin-top: 6px;
+      }
+
+      .service-filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 8px;
+      }
+
+      .service-filters button {
+        white-space: nowrap;
+      }
+
+      .service-row {
+        grid-template-columns: 1fr 1fr;
+        padding: 18px 4px;
+      }
+
+      .service-row h3 {
+        grid-column: 1 / -1;
+      }
+
+      .signature {
+        min-height: 560px;
+        background-attachment: scroll;
+      }
+
+      .team-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .team-card {
+        min-height: 340px;
+      }
+
+      .team-info {
+        padding: 45px 12px 15px;
+      }
+
+      .team-info h3 {
+        font-size: 17px;
+      }
+
+      .booking-form {
+        padding: 26px 18px;
+      }
+
+      .form-row,
+      .contact-details {
+        grid-template-columns: 1fr;
+      }
+
+      footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .chat-button {
+        right: 16px;
+        bottom: 16px;
+      }
+
+      .chat-box {
+        right: 10px;
+        bottom: 85px;
+        width: calc(100% - 20px);
+        height: 70vh;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="loader">
+    <span>L</span>
+  </div>
+
+  <header class="header">
+    <a href="#home" class="logo">
+      <span class="logo-mark">L</span>
+
+      <span class="logo-text">
+        LUMÉA
+        <small>BEAUTY LOUNGE</small>
+      </span>
+    </a>
+
+    <nav class="navigation" id="navigation">
+      <a href="#about">Մեր մասին</a>
+      <a href="#services">Ծառայություններ</a>
+      <a href="#team">Մասնագետներ</a>
+      <a href="#booking">Ամրագրում</a>
+      <a href="#contact">Կապ մեզ հետ</a>
+    </nav>
+
+    <a href="#booking" class="header-book">Ամրագրել այց</a>
+
+    <button class="menu-button" id="menuButton" aria-label="Բացել մենյուն">
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="hero-content reveal">
+        <p class="eyebrow">PREMIUM BEAUTY EXPERIENCE · YEREVAN</p>
+
+        <h1>
+          Գեղեցկությունը սկսվում է<br>
+          <em>քեզ զգալուց</em>
+        </h1>
+
+        <p class="hero-description">
+          Ժամանակակից տեխնիկա, անհատական մոտեցում և նրբագեղ միջավայր՝
+          ստեղծված քո լավագույն տարբերակի համար։
+        </p>
+
+        <div class="hero-actions">
+          <a href="#booking" class="button">Ամրագրել հիմա</a>
+
+          <a href="#services" class="text-link">
+            Բացահայտել ծառայությունները <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll">SCROLL</a>
+    </section>
+
+    <section class="section about" id="about">
+
+      <div class="about-images reveal">
+        <div class="about-main-image"></div>
+        <div class="about-small-image"></div>
+
+        <div class="about-year">
+          EST.
+          <strong>2026</strong>
+        </div>
+      </div>
+
+      <div class="about-content reveal">
+        <p class="section-label">ՄԵՐ ՄԱՍԻՆ</p>
+
+        <h2>
+          Քո գեղեցկությունը՝<br>
+          <em>մեր արվեստը</em>
+        </h2>
+
+        <p class="about-lead">
+          LUMÉA-ն պարզապես գեղեցկության սրահ չէ։ Այն հանգիստ տարածք է,
+          որտեղ յուրաքանչյուր այց վերածվում է քեզ նվիրած ժամանակի։
+        </p>
+
+        <p class="about-text">
+          Մենք միավորել ենք փորձառու մասնագետներին, բարձրակարգ նյութերն ու
+          ժամանակակից մոտեցումները՝ ստեղծելու բնական, նրբագեղ և հենց քեզ
+          համապատասխան արդյունք։ Մեզ համար կարևոր է ոչ միայն այն, թե ինչ ես
+          տեսնում հայելու մեջ, այլ նաև այն վստահությունը, որով դուրս ես գալիս
+          սրահից։
+        </p>
+
+        <div class="values">
+          <div class="value">
+            <strong>01</strong>
+            <span>Անհատական<br>մոտեցում</span>
+          </div>
+
+          <div class="value">
+            <strong>02</strong>
+            <span>Բարձրակարգ<br>նյութեր</span>
+          </div>
+
+          <div class="value">
+            <strong>03</strong>
+            <span>Անթերի<br>սպասարկում</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+
+      <div class="section-heading reveal">
+        <div>
+          <p class="section-label">ԾԱՌԱՅՈՒԹՅՈՒՆՆԵՐ</p>
+
+          <h2>
+            Խնամքի <em>արվեստը</em>
+          </h2>
+        </div>
+
+        <p>
+          Տևողությունները մոտավոր են և կարող են փոփոխվել՝ կախված մազերի
+          երկարությունից, ընտրված դիզայնից կամ աշխատանքի բարդությունից։
+        </p>
+      </div>
+
+      <div class="service-filters reveal" id="serviceFilters"></div>
+      <div class="service-list reveal" id="serviceList"></div>
+    </section>
+
+    <section class="signature">
+      <div class="signature-content reveal">
+        <p class="section-label">LUMÉA SIGNATURE</p>
+
+        <h2>
+          Քո պահը։<br>
+          <em>Քո փայլը։</em>
+        </h2>
+
+        <p>
+          Յուրաքանչյուր դետալ մտածված է, որպեսզի դու ոչ միայն գեղեցիկ տեսք
+          ունենաս, այլ նաև գեղեցիկ զգաս քեզ։
+        </p>
+
+        <a href="#booking" class="button outline-button">
+          Ընտրել մասնագետին
+        </a>
+      </div>
+    </section>
+
+    <section class="section team" id="team">
+
+      <div class="section-heading reveal">
+        <div>
+          <p class="section-label">ՄԵՐ ԹԻՄԸ</p>
+
+          <h2>
+            Վստահիր <em>լավագույններին</em>
+          </h2>
+        </div>
+
+        <p>
+          Ընտրիր մասնագետին, ծանոթացիր ազատ ժամերին և ամրագրիր այցը մի
+          քանի պարզ քայլով։
+        </p>
+      </div>
+
+      <div class="team-tabs reveal">
+        <button class="active" data-team="hair">Վարսահարդարներ</button>
+        <button data-team="makeup">Դիմահարդարներ</button>
+        <button data-team="nails">Մատնահարդարներ</button>
+      </div>
+
+      <div class="team-grid reveal" id="teamGrid"></div>
+    </section>
+
+    <section class="section booking" id="booking">
+
+      <div class="booking-intro reveal">
+        <p class="section-label">ՕՆԼԱՅՆ ԱՄՐԱԳՐՈՒՄ</p>
+
+        <h2>
+          Քո ժամանակը՝<br>
+          <em>քո ընտրությամբ</em>
+        </h2>
+
+        <p class="booking-description">
+          Ընտրիր ծառայությունը, մասնագետին և քեզ հարմար ազատ ժամը։
+          Ամրագրումից հետո մեր ադմինիստրատորը կկապվի քեզ հետ՝ այցը
+          վերջնականապես հաստատելու համար։
+        </p>
+
+        <div class="booking-phone">
+          <span>ՀԱՐՑԵՐԻ ԴԵՊՔՈՒՄ</span>
+          <a href="tel:+37400000000">+374 00 000 000</a>
+        </div>
+      </div>
+
+      <form class="booking-form reveal" id="bookingForm">
+
+        <div class="progress">
+          <span>1</span>
+          <i></i>
+          <span>2</span>
+          <i></i>
+          <span>3</span>
+        </div>
+
+        <label>
+          Ծառայության տեսակ
+          <select id="bookingCategory" required></select>
+        </label>
+
+        <label>
+          Ծառայություն
+          <select id="bookingService" required></select>
+        </label>
+
+        <label>
+          Մասնագետ
+          <select id="bookingProfessional" required></select>
+        </label>
+
+        <div class="form-row">
+          <label>
+            Օր
+            <input id="bookingDate" type="date" required>
+          </label>
+
+          <label>
+            Ազատ ժամ
+            <select id="bookingTime" required></select>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>
+            Ձեր անունը
+            <input
+              id="bookingName"
+              type="text"
+              placeholder="Անուն"
+              required
+            >
+          </label>
+
+          <label>
+            Հեռախոսահամար
+            <input
+              id="bookingPhone"
+              type="tel"
+              placeholder="+374"
+              required
+            >
+          </label>
+        </div>
+
+        <button type="submit" class="button full-button">
+          Հաստատել ամրագրումը
+        </button>
+
+        <p class="form-note">
+          Ամրագրումն ուղարկելուց հետո մեր ադմինիստրատորը կկապվի ձեզ հետ։
+        </p>
+      </form>
+    </section>
+
+    <section class="section contact" id="contact">
+
+      <div class="contact-content reveal">
+        <p class="section-label">ԿԱՊ ՄԵԶ ՀԵՏ</p>
+
+        <h2>
+          Մենք միշտ <em>կողքիդ ենք</em>
+        </h2>
+
+        <p class="contact-description">
+          Ծառայությունների, ամրագրման կամ համագործակցության վերաբերյալ
+          հարցերի դեպքում զանգահարիր կամ գրիր մեզ։
+        </p>
+
+        <div class="contact-details">
+
+          <a href="tel:+37400000000" class="contact-item">
+            <span>ՀԵՌԱԽՈՍ</span>
+            +374 00 000 000
+          </a>
+
+          <a href="mailto:m-kirakosyan@inbox.ru" class="contact-item">
+            <span>ԷԼԵԿՏՐՈՆԱՅԻՆ ՓՈՍՏ</span>
+            m-kirakosyan@inbox.ru
+          </a>
+
+          <div class="contact-item">
+            <span>ԱՇԽԱՏԱԺԱՄԵՐ</span>
+            Երկուշաբթի–Կիրակի<br>
+            10:00–20:00
+          </div>
+
+          <div class="contact-item">
+            <span>ՀԱՍՑԵ</span>
+            Երևան, Հայաստան
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-image reveal">
+        <div class="contact-card">
+          <strong>L</strong>
+
+          <p>
+            Մուտք գործիր LUMÉA և դուրս եկ նոր զգացողությամբ։
+          </p>
+
+          <a href="#booking">Ամրագրել այց →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#home" class="footer-logo">
+      LUMÉA
+      <small>BEAUTY LOUNGE</small>
+    </a>
+
+    <p>© 2026 LUMÉA · Բոլոր իրավունքները պաշտպանված են</p>
+
+    <div class="footer-links">
+      <a href="#services">Ծառայություններ</a>
+      <a href="#booking">Ամրագրում</a>
+      <a href="#contact">Կապ</a>
+    </div>
+  </footer>
+
+  <button class="chat-button" id="chatButton" aria-label="Բացել չատը">
+    ✦
+  </button>
+
+  <aside class="chat-box" id="chatBox">
+
+    <div class="chat-header">
+      <div class="chat-brand">
+        <span>L</span>
+
+        <p>
+          <strong>LUMÉA Assistant</strong>
+          <small>Սովորաբար պատասխանում ենք արագ</small>
+        </p>
+      </div>
+
+      <button class="chat-close" id="chatClose">×</button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="bot-message">
+        Բարև 🤍 Ինչպե՞ս կարող ենք օգնել։ Կարող եք հարցնել ծառայությունների,
+        տևողության կամ ամրագրման մասին։
+      </div>
+    </div>
+
+    <div class="quick-replies">
+      <button type="button">Ինչպե՞ս ամրագրել</button>
+      <button type="button">Որքա՞ն է տևում</button>
+      <button type="button">Ինչպե՞ս կապվել</button>
+    </div>
+
+    <form class="chat-form" id="chatForm">
+      <input
+        id="chatInput"
+        type="text"
+        placeholder="Գրեք ձեր հարցը…"
+        required
+      >
+
+      <button type="submit">→</button>
+    </form>
+  </aside>
+
+  <div class="notification" id="notification">
+    <strong>Ամրագրումն ընդունված է</strong>
+    <span>Մեր ադմինիստրատորը շուտով կկապվի ձեզ հետ։</span>
+  </div>
+
+  <script>
+    const services = {
+      hair: {
+        label: "Վարսահարդարում",
+        items: [
+          ["Երեկոյան սանրվածք", "60–90 րոպե", "12 000–22 000 ֏"],
+          ["Հարսանեկան սանրվածք", "90–150 րոպե", "45 000–50 000 ֏"],
+          ["Կտրվածք", "45–75 րոպե", "5 000–10 000 ֏"],
+          ["Ֆեն", "30–60 րոպե", "3 000–10 000 ֏"],
+          ["Գանգրացում", "45–90 րոպե", "7 000–20 000 ֏"],
+          ["Մազերի ներկում", "90–180 րոպե", "12 000–20 000 ֏"],
+          ["Օմբրե / բալայաժ", "180–300 րոպե", "40 000–80 000 ֏"],
+          ["Կերատինային հարթեցում և խնամք", "180–300 րոպե", "50 000–100 000 ֏"],
+          ["Վնասված մազերի խնամք", "60–120 րոպե", "10 000–15 000 ֏"]
+        ]
+      },
+
+      makeup: {
+        label: "Դիմահարդարում",
+        items: [
+          ["Երեկոյան դիմահարդարում", "60–90 րոպե", "17 000–23 000 ֏"],
+          ["Հարսանեկան դիմահարդարում", "90–120 րոպե", "40 000–50 000 ֏"],
+          ["Միայն աչքեր", "30–45 րոպե", "7 000–10 000 ֏"],
+          ["Միայն տոն", "30–40 րոպե", "7 000–10 000 ֏"],
+          ["Միայն թարթիչներ", "20–30 րոպե", "5 000–7 000 ֏"],
+          ["Նկարահանման դիմահարդարում", "75–100 րոպե", "20 000–25 000 ֏"]
+        ]
+      },
+
+      nails: {
+        label: "Մատնահարդարում",
+        items: [
+          ["Մատնահարդարում", "45–60 րոպե", "5 000 ֏"],
+          ["Մատնահարդարում + Luxio", "75–90 րոպե", "10 000 ֏"],
+          ["Գել-լաքի հեռացում", "20–30 րոպե", "2 000 ֏"],
+          ["Գելով լիցքի հեռացում", "30–45 րոպե", "3 000 ֏"],
+          ["Լիցք գելով + Luxio", "120–150 րոպե", "22 000 ֏"],
+          ["Վերալիցք գելով + Luxio", "90–120 րոպե", "15 000 ֏"],
+          ["Gel-X + Luxio", "120–150 րոպե", "20 000 ֏"],
+          ["Ոտնահարդարում", "60–75 րոպե", "10 000 ֏"],
+          ["Ոտնահարդարում + Luxio", "90–120 րոպե", "15 000 ֏"],
+          ["Օմբրե դիզայն", "20–40 րոպե", "4 000 ֏"],
+          ["Ֆրենչ դիզայն", "15–30 րոպե", "2 000 ֏"]
+        ]
+      },
+
+      brows: {
+        label: "Հոնքեր և թարթիչներ",
+        items: [
+          ["Հոնքերի ձևավորում", "20–30 րոպե", "3 000 ֏"],
+          ["Հոնքերի ներկում", "20–30 րոպե", "2 000 ֏"],
+          ["Հոնքերի հինա", "40–60 րոպե", "4 000–6 000 ֏"],
+          ["Մայքրոբլեյդինգ", "120–180 րոպե", "25 000–50 000 ֏"],
+          ["Հոնքերի լամինացիա", "60–75 րոպե", "15 000–18 000 ֏"],
+          ["Փոշեդրում", "120–180 րոպե", "45 000 ֏"],
+          ["Թարթիչների սերտաճեցում", "120–180 րոպե", "20 000–25 000 ֏"],
+          ["Թարթիչների վերալիցք", "60–90 րոպե", "15 000 ֏"],
+          ["Թարթիչների լամինացիա", "60–75 րոպե", "15 000–18 000 ֏"]
+        ]
+      },
+
+      skin: {
+        label: "Մաշկի խնամք",
+        items: [
+          ["Դեմքի մաքրում", "60–90 րոպե", "10 000–15 000 ֏"],
+          ["Մրգաթթվային պիլինգ", "45–60 րոպե", "10 000–15 000 ֏"],
+          ["Գունաբացում", "20–30 րոպե", "3 000–4 000 ֏"],
+          ["Դեմքի խնամք", "60–90 րոպե", "10 000–15 000 ֏"],
+          ["Դեմքի մերսում", "30–40 րոպե", "5 000 ֏"],
+          ["Մերսում և դիմակ", "60–75 րոպե", "8 000–15 000 ֏"],
+          ["Ականջի դակում", "15–20 րոպե", "4 000 ֏"],
+          ["DMK խնամք", "90–120 րոպե", "20 000–35 000 ֏"]
+        ]
+      },
+
+      epilation: {
+        label: "Էպիլյացիա",
+        items: [
+          ["Ասեղային էպիլյացիա", "60 րոպե", "8 000–12 000 ֏"],
+          ["Բիոէպիլյացիա՝ շրթունքի վերև", "10–15 րոպե", "1 000 ֏"],
+          ["Բիոէպիլյացիա՝ ձեռքեր", "30–45 րոպե", "4 000 ֏"],
+          ["Բիոէպիլյացիա՝ ոտքեր", "45–75 րոպե", "7 000–10 000 ֏"],
+          ["Բիոէպիլյացիա՝ թևատակ", "15–20 րոպե", "2 000 ֏"],
+          ["Բիոէպիլյացիա՝ բիկինի", "30–60 րոպե", "7 000–10 000 ֏"],
+          ["Բիոէպիլյացիա՝ վիզ / փոր / մեջք", "20–45 րոպե", "2 000–3 000 ֏"],
+          ["Բիոէպիլյացիա՝ դեմք", "30–45 րոպե", "8 000 ֏"]
+        ]
+      }
+    };
+
+    const professionals = {
+      hair: ["Անի", "Միլենա", "Լիլիթ"],
+      makeup: ["Գայանե", "Աննա", "Լիդիա", "Անուշ"],
+      nails: ["Կարինե", "Անի", "Լիանա"]
+    };
+
+    const professionalImages = [
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=700&q=85",
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85",
+      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=85",
+      "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=700&q=85"
+    ];
+
+    const serviceFilters = document.getElementById("serviceFilters");
+    const serviceList = document.getElementById("serviceList");
+
+    Object.entries(services).forEach(([key, category]) => {
+      const button = document.createElement("button");
+      button.textContent = category.label;
+      button.dataset.category = key;
+      serviceFilters.appendChild(button);
+    });
+
+    function showServices(categoryKey = "hair") {
+      const category = services[categoryKey];
+
+      document
+        .querySelectorAll("#serviceFilters button")
+        .forEach(button => {
+          button.classList.toggle(
+            "active",
+            button.dataset.category === categoryKey
+          );
+        });
+
+      serviceList.innerHTML = category.items.map(service => `
+        <article class="service-row">
+          <h3>${service[0]}</h3>
+          <span class="service-duration">${service[1]}</span>
+          <span class="service-price">${service[2]}</span>
+        </article>
+      `).join("");
+    }
+
+    serviceFilters.addEventListener("click", event => {
+      if (event.target.dataset.category) {
+        showServices(event.target.dataset.category);
+      }
+    });
+
+    showServices("hair");
+
+    const teamGrid = document.getElementById("teamGrid");
+    const teamNames = {
+      hair: "ՎԱՐՍԱՀԱՐԴԱՐ",
+      makeup: "ԴԻՄԱՀԱՐԴԱՐ",
+      nails: "ՄԱՏՆԱՀԱՐԴԱՐ"
+    };
+
+    function showTeam(category = "hair") {
+      document.querySelectorAll("[data-team]").forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.dataset.team === category
+        );
+      });
+
+      teamGrid.innerHTML = professionals[category].map((name, index) => `
+        <article class="team-card">
+          <div
+            class="team-photo"
+            style="background-image:url('${professionalImages[index % professionalImages.length]}')"
+          ></div>
+
+          <div class="team-info">
+            <h3>${name}</h3>
+            <p>${teamNames[category]}</p>
+
+            <a
+              href="#booking"
+              data-professional="${name}"
+              data-professional-category="${category}"
+              aria-label="Ամրագրել ${name}-ի մոտ"
+            >
+              →
+            </a>
+          </div>
+        </article>
+      `).join("");
+
+      document.querySelectorAll("[data-professional]").forEach(link => {
+        link.addEventListener("click", () => {
+          presetBooking(
+            link.dataset.professionalCategory,
+            link.dataset.professional
+          );
+        });
+      });
+    }
+
+    document.querySelector(".team-tabs").addEventListener("click", event => {
+      if (event.target.dataset.team) {
+        showTeam(event.target.dataset.team);
+      }
+    });
+
+    showTeam("hair");
+
+    const bookingCategory = document.getElementById("bookingCategory");
+    const bookingService = document.getElementById("bookingService");
+    const bookingProfessional = document.getElementById("bookingProfessional");
+    const bookingDate = document.getElementById("bookingDate");
+    const bookingTime = document.getElementById("bookingTime");
+
+    Object.entries(services).forEach(([key, category]) => {
+      bookingCategory.add(new Option(category.label, key));
+    });
+
+    function fillBookingServices() {
+      bookingService.innerHTML = "";
+
+      services[bookingCategory.value].items.forEach(service => {
+        bookingService.add(
+          new Option(
+            `${service[0]} · ${service[1]}`,
+            service[0]
+          )
+        );
+      });
+
+      fillBookingProfessionals();
+    }
+
+    function fillBookingProfessionals() {
+      bookingProfessional.innerHTML = "";
+
+      const currentProfessionals =
+        professionals[bookingCategory.value] ||
+        ["Սրահի ազատ մասնագետ"];
+
+      currentProfessionals.forEach(name => {
+        bookingProfessional.add(new Option(name, name));
+      });
+
+      fillAvailableTimes();
+    }
+
+    function fillAvailableTimes() {
+      bookingTime.innerHTML = "";
+
+      if (!bookingDate.value) {
+        bookingTime.add(
+          new Option("Նախ ընտրեք օրը", "")
+        );
+
+        return;
+      }
+
+      const selectedDate = new Date(bookingDate.value);
+      const day = selectedDate.getDay();
+      const professionalNumber = bookingProfessional.selectedIndex;
+
+      const allTimes = [
+        "10:00",
+        "11:30",
+        "13:00",
+        "14:30",
+        "16:00",
+        "17:30",
+        "19:00"
+      ];
+
+      const availableTimes = allTimes.filter((time, index) => {
+        return (index + day + professionalNumber) % 3 !== 0;
+      });
+
+      availableTimes.forEach(time => {
+        bookingTime.add(new Option(time, time));
+      });
+    }
+
+    function presetBooking(category, professional) {
+      bookingCategory.value = category;
+      fillBookingServices();
+      bookingProfessional.value = professional;
+      fillAvailableTimes();
+    }
+
+    bookingCategory.addEventListener("change", fillBookingServices);
+    bookingProfessional.addEventListener("change", fillAvailableTimes);
+    bookingDate.addEventListener("change", fillAvailableTimes);
+
+    bookingDate.min = new Date().toISOString().split("T")[0];
+
+    fillBookingServices();
+
+    const bookingForm = document.getElementById("bookingForm");
+    const notification = document.getElementById("notification");
+
+    bookingForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const booking = {
+        category: bookingCategory.value,
+        service: bookingService.value,
+        professional: bookingProfessional.value,
+        date: bookingDate.value,
+        time: bookingTime.value,
+        name: document.getElementById("bookingName").value,
+        phone: document.getElementById("bookingPhone").value
+      };
+
+      const savedBookings = JSON.parse(
+        localStorage.getItem("lumeaBookings") || "[]"
+      );
+
+      savedBookings.push(booking);
+
+      localStorage.setItem(
+        "lumeaBookings",
+        JSON.stringify(savedBookings)
+      );
+
+      notification.classList.add("show");
+
+      setTimeout(() => {
+        notification.classList.remove("show");
+      }, 4500);
+
+      bookingForm.reset();
+      fillBookingServices();
+    });
+
+    const chatButton = document.getElementById("chatButton");
+    const chatBox = document.getElementById("chatBox");
+    const chatClose = document.getElementById("chatClose");
+    const chatMessages = document.getElementById("chatMessages");
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+
+    chatButton.addEventListener("click", () => {
+      chatBox.classList.toggle("open");
+    });
+
+    chatClose.addEventListener("click", () => {
+      chatBox.classList.remove("open");
+    });
+
+    function getChatReply(question) {
+      const text = question.toLowerCase();
+
+      if (text.includes("ամրագր")) {
+        return "Ամրագրման համար ընտրեք ծառայությունը, մասնագետին, օրը և ժամը «Օնլայն ամրագրում» բաժնում։";
+      }
+
+      if (
+        text.includes("տև") ||
+        text.includes("ժամանակ") ||
+        text.includes("քանի րոպե")
+      ) {
+        return "Յուրաքանչյուր ծառայության կողքին նշված է մոտավոր տևողությունը։ Այն կարող է փոխվել՝ կախված աշխատանքի բարդությունից։";
+      }
+
+      if (
+        text.includes("կապ") ||
+        text.includes("հեռախոս") ||
+        text.includes("մեյլ")
+      ) {
+        return "Կարող եք զանգահարել +374 00 000 000 համարով կամ գրել m-kirakosyan@inbox.ru հասցեին։";
+      }
+
+      if (
+        text.includes("գին") ||
+        text.includes("արժե") ||
+        text.includes("դրամ")
+      ) {
+        return "Ծառայությունների գները ներկայացված են «Ծառայություններ» բաժնում։ Վերջնական արժեքը կարող է կախված լինել աշխատանքի ծավալից։";
+      }
+
+      return "Շնորհակալ ենք հաղորդագրության համար 🤍 Մանրամասն պատասխանի համար զանգահարեք +374 00 000 000 համարով կամ գրեք m-kirakosyan@inbox.ru հասցեին։";
+    }
+
+    function sendChatMessage(message) {
+      const cleanMessage = message
+        .replaceAll("<", "")
+        .replaceAll(">", "");
+
+      chatMessages.insertAdjacentHTML(
+        "beforeend",
+        `<div class="user-message">${cleanMessage}</div>`
+      );
+
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      setTimeout(() => {
+        chatMessages.insertAdjacentHTML(
+          "beforeend",
+          `<div class="bot-message">${getChatReply(cleanMessage)}</div>`
+        );
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }, 450);
+    }
+
+    chatForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      sendChatMessage(chatInput.value);
+      chatInput.value = "";
+    });
+
+    document.querySelectorAll(".quick-replies button").forEach(button => {
+      button.addEventListener("click", () => {
+        sendChatMessage(button.textContent);
+      });
+    });
+
+    const menuButton = document.getElementById("menuButton");
+    const navigation = document.getElementById("navigation");
+
+    menuButton.addEventListener("click", () => {
+      navigation.classList.toggle("mobile-open");
+      document.body.classList.toggle("menu-open");
+    });
+
+    document.querySelectorAll(".navigation a").forEach(link => {
+      link.addEventListener("click", () => {
+        navigation.classList.remove("mobile-open");
+        document.body.classList.remove("menu-open");
+      });
+    });
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, {
+      threshold: 0.12
+    });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      revealObserver.observe(element);
+    });
+  </script>
+</body>
+</html>
